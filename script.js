@@ -34,10 +34,10 @@ document.getElementById("green").addEventListener("click", function () {
 });
 
 document.getElementById("yellow").addEventListener("click", function () {
-  wheels.timeScale(0.25);
-  road.timeScale(0.25);
-  clouds.timeScale(0.25);
-  document.getElementById("status").textContent = "Car slowing down";
+  wheels.timeScale(0.25).play();
+  road.timeScale(0.25).play();
+  clouds.timeScale(0.25).play();
+  document.getElementById("status").textContent = "Car moving slowly";
 });
 
 document.getElementById("red").addEventListener("click", function () {
