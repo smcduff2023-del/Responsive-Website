@@ -1,11 +1,14 @@
 # Green Light Drive
 
-A responsive 800 × 800 car scene. Keep `index.html` and `styles.css` in the same
-folder, then open `index.html` in a browser and press the green traffic light to
-start or stop the rotating wheels and moving road.
+The project uses three beginner-friendly files:
 
-The scene is drawn with inline SVG, so it has no image dependencies. The PNG
-files named in the supplied CSS were not included in the project; if you add
-them later, place them beside `index.html` and reference them with relative URLs
-such as `url("./Car.png")`.
+- `index.html` contains the scene and traffic-light buttons.
+- `styles.css` controls the layout and appearance.
+- `script.js` uses GSAP to animate the wheels, road and clouds.
+
+Keep all three files in the same folder. In VS Code, install the **Live Server**
+extension if needed, right-click `index.html`, and choose **Open with Live
+Server**. The project loads GSAP from a CDN, so an internet connection is
+needed. The car and scenery are made with CSS because the referenced PNG files
+were not included.
 

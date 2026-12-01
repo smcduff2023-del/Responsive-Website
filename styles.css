@@ -1,25 +1,29 @@
-:root {
-  color-scheme: light;
-  font-family: "Trebuchet MS", Arial, sans-serif;
-  background: #e9f4f4;
-  color: #203444;
-}
-
 * {
   box-sizing: border-box;
 }
 
 body {
-  min-width: 320px;
-  min-height: 100vh;
   margin: 0;
+  min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 20px;
+  background: #e9f4f4;
+  color: #203444;
+  font-family: Arial, sans-serif;
 }
 
 main {
   width: min(800px, 100%);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 8px;
+}
+
+.instructions {
+  margin: 0 0 16px;
 }
 
 .scene {
@@ -27,97 +31,290 @@ main {
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
+  border: 8px solid white;
   border-radius: 24px;
-  background: #9cdef0;
-  box-shadow: 0 24px 60px #294d5c24, inset 0 0 0 8px #fff;
+  background: linear-gradient(#8ed6ed 0%, #dff4e8 70%);
+  box-shadow: 0 18px 45px #294d5c24;
 }
 
-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.sun {
+  position: absolute;
+  top: 9%;
+  left: 10%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff1ad;
 }
 
 .cloud {
-  animation: cloud-drift 52s linear infinite;
+  position: absolute;
+  width: 18%;
+  height: 5%;
+  border-radius: 50px;
+  background: white;
 }
 
-.cloud--far {
-  animation-duration: 74s;
-  animation-direction: reverse;
+.cloud::before,
+.cloud::after {
+  position: absolute;
+  bottom: 20%;
+  border-radius: 50%;
+  background: white;
+  content: "";
+}
+
+.cloud::before {
+  left: 18%;
+  width: 38%;
+  aspect-ratio: 1;
+}
+
+.cloud::after {
+  right: 15%;
+  width: 30%;
+  aspect-ratio: 1;
+}
+
+.cloud--one {
+  top: 25%;
+  left: 8%;
+}
+
+.cloud--two {
+  top: 17%;
+  left: 54%;
+  transform: scale(.8);
+}
+
+.hill {
+  position: absolute;
+  bottom: 20%;
+  width: 75%;
+  height: 28%;
+  border-radius: 50% 50% 0 0;
+}
+
+.hill--back {
+  left: -12%;
+  background: #92cf89;
+}
+
+.hill--front {
+  right: -15%;
+  bottom: 18%;
+  background: #6fbd78;
+}
+
+.road {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24%;
+  overflow: hidden;
+  background: #4a5965;
+}
+
+.road::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: #f3f0d7;
+  content: "";
+}
+
+.road-stripes {
+  position: absolute;
+  top: 52%;
+  left: -50%;
+  display: flex;
+  width: 200%;
+}
+
+.road-stripes span {
+  flex: 0 0 9%;
+  height: 9px;
+  margin-right: 9%;
+  border-radius: 10px;
+  background: #f8eab2;
+}
+
+.car {
+  position: absolute;
+  bottom: 14%;
+  left: 9%;
+  width: 61%;
+  height: 25%;
+}
+
+.car-body {
+  position: absolute;
+  bottom: 17%;
+  width: 100%;
+  height: 72%;
+  border: 3px solid #bd582e;
+  border-radius: 34px 42px 18px 18px;
+  background: linear-gradient(#ffc153, #f17b35);
+  clip-path: polygon(0 56%, 8% 32%, 34% 32%, 47% 0, 73% 0, 89% 37%, 100% 53%, 100% 100%, 0 100%);
+}
+
+.window {
+  position: absolute;
+  top: 9%;
+  height: 41%;
+  background: linear-gradient(#c9f3f4, #74bfce);
+  clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.window--back {
+  left: 34%;
+  width: 18%;
+}
+
+.window--front {
+  left: 54%;
+  width: 23%;
+  clip-path: polygon(0 0, 70% 0, 100% 100%, 0 100%);
+}
+
+.door-line {
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  width: 3px;
+  height: 37%;
+  background: #c65e32;
+}
+
+.headlight,
+.tail-light {
+  position: absolute;
+  top: 58%;
+  width: 6%;
+  height: 12%;
+  border-radius: 10px;
+}
+
+.headlight {
+  right: 1%;
+  background: #fff0a8;
+}
+
+.tail-light {
+  left: 1%;
+  background: #ed594e;
 }
 
 .wheel {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.road-dashes {
-  transform: translateX(0);
-}
-
-.scene.is-driving .wheel {
-  animation: wheel-spin 2.4s linear infinite;
-}
-
-.scene.is-driving .road-dashes {
-  animation: road-roll 3.2s linear infinite;
-}
-
-.green-button {
   position: absolute;
-  top: 56.35%;
-  left: 87.6%;
-  width: 6.3%;
+  bottom: 0;
+  width: 17%;
+  aspect-ratio: 1;
+  border: 8px solid #26343d;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#dce5df 0deg 18deg, #819399 18deg 30deg);
+  box-shadow: inset 0 0 0 5px #63747b;
+}
+
+.wheel::after {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: #667980;
+  content: "";
+}
+
+.wheel--back {
+  left: 17%;
+}
+
+.wheel--front {
+  right: 12%;
+}
+
+.light-pole {
+  position: absolute;
+  top: 63%;
+  right: 11.6%;
+  width: 2%;
+  height: 19%;
+  border-radius: 10px;
+  background: #46535c;
+}
+
+.traffic-light {
+  position: absolute;
+  top: 37%;
+  right: 7%;
+  display: flex;
+  width: 11%;
+  height: 28%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  border: 5px solid #34464f;
+  border-radius: 24px;
+  background: #50636b;
+}
+
+.light {
+  width: 52%;
   aspect-ratio: 1;
   padding: 0;
-  border: 3px solid #bdf6c7;
+  border: 3px solid #263840;
   border-radius: 50%;
-  background: #36c95c;
-  box-shadow: 0 0 0 4px #154331, inset 0 2px 6px #ffffff80;
   cursor: pointer;
-  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: filter .2s, box-shadow .2s;
 }
 
-.green-button:hover {
-  transform: scale(1.08);
+.light:hover,
+.light:focus-visible {
+  filter: brightness(1.25);
+  outline: 3px solid white;
+  outline-offset: 3px;
 }
 
-.green-button:focus-visible {
-  outline: 4px solid #fff;
-  outline-offset: 7px;
+.light--red {
+  background: #e84e4b;
 }
 
-.is-driving .green-button {
-  background: #73f58a;
-  box-shadow: 0 0 0 4px #154331, 0 0 22px 10px #6af58e99;
+.light--yellow {
+  background: #f3be43;
+}
+
+.light--green {
+  background: #36c95c;
 }
 
 .status {
-  margin: 14px 0 0;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-weight: bold;
 }
 
-@keyframes cloud-drift {
-  from { transform: translateX(-24px); }
-  to { transform: translateX(40px); }
-}
+@media (max-width: 500px) {
+  body {
+    padding: 12px;
+  }
 
-@keyframes wheel-spin {
-  to { transform: rotate(360deg); }
-}
+  .scene {
+    border-width: 5px;
+    border-radius: 16px;
+  }
 
-@keyframes road-roll {
-  to { transform: translateX(-180px); }
-}
+  .wheel {
+    border-width: 5px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+  .traffic-light {
+    border-width: 3px;
+    border-radius: 16px;
+  }
+
+  .light {
+    border-width: 2px;
   }
 }

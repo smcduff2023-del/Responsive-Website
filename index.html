@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Green Light Drive</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Green Light Drive</h1>
+      <p class="instructions">Green starts the car. Yellow slows it down. Red stops it.</p>
+
+      <div class="scene" aria-label="A car on a road beside a traffic light">
+        <div class="sun"></div>
+        <div class="cloud cloud--one"></div>
+        <div class="cloud cloud--two"></div>
+        <div class="hill hill--back"></div>
+        <div class="hill hill--front"></div>
+
+        <div class="road">
+          <div class="road-stripes" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span>
+          </div>
+        </div>
+
+        <div class="car" aria-label="Orange car">
+          <div class="car-body">
+            <div class="window window--back"></div>
+            <div class="window window--front"></div>
+            <div class="door-line"></div>
+            <div class="headlight"></div>
+            <div class="tail-light"></div>
+          </div>
+          <div class="wheel wheel--back"></div>
+          <div class="wheel wheel--front"></div>
+        </div>
+
+        <div class="light-pole" aria-hidden="true"></div>
+        <div class="traffic-light" aria-label="Traffic light controls">
+          <button class="light light--red" id="stop-button" type="button" aria-label="Red light: stop"></button>
+          <button class="light light--yellow" id="slow-button" type="button" aria-label="Yellow light: slow down"></button>
+          <button class="light light--green" id="go-button" type="button" aria-label="Green light: go"></button>
+        </div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite">Car stopped</p>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
